@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>語彙テスト（生徒用）</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest_student.json">
+</head>
+<body>
+  <h1>語彙テスト（生徒用）</h1>
+
+  <div class="test-area">
+    <select id="unitSelect"></select>
+    <button onclick="startTest()">テスト開始</button>
+  </div>
+
+  <div id="quizArea" class="hidden">
+    <p id="progress"></p>
+    <p id="question"></p>
+    <input type="text" id="answer" placeholder="英語を入力">
+    <button id="submitBtn" onclick="submitAnswer()">答える</button>
+    <p id="feedback"></p>
+    <button id="nextBtn" class="hidden" onclick="nextQuestion()">次へ</button>
+    <button id="endBtn" class="hidden" onclick="endTest()">終了</button>
+  </div>
+
+  <div id="resultArea" class="hidden">
+    <h3>結果</h3>
+    <p id="score"></p>
+    <button onclick="retryWrong()">復習する</button>
+    <button onclick="location.reload()">終了</button>
+  </div>
+
+  <script src="student.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('service-worker.js');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>語彙テスト（教師用）</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest_teacher.json">
+</head>
+<body>
+  <h1>語彙テスト（教師用）</h1>
+
+  <p>以下の形式で入力してください（日本語=英語）:</p>
+  <textarea id="wordInput" placeholder="りんご=apple\nほん=book"></textarea><br>
+  <input type="text" id="unitName" placeholder="単元名を入力">
+  <button onclick="saveUnit()">単元を保存</button>
+
+  <div class="unit-list">
+    <h3>登録済みの単元</h3>
+    <select id="unitSelect"></select>
+    <button onclick="deleteUnit()">削除</button>
+  </div>
+
+  <p><a href="student.html" class="link">👉 生徒用ページへ</a></p>
+
+  <script src="teacher.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('service-worker.js');
+    }
+  </script>
+</body>
+</html>
